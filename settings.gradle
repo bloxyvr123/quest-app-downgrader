@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'quest-rewind'
+include 'core', 'desktop'
+
+// The headset app needs the Android SDK. Without one, the desktop app still builds.
+def sdk = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+if (sdk || file('local.properties').exists()) include 'android'

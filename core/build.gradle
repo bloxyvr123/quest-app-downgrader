@@ -1,0 +1,5 @@
+// Android compiles these same sources, so the core stays on Java 8 and its standard library.
+compileJava {
+    options.release = 8
+    options.compilerArgs += '-Xlint:-options'
+}

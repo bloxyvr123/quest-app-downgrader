@@ -1,0 +1,12 @@
+dependencies { implementation project(':core') }
+
+compileJava { options.release = 17 }
+
+// One file to download and run: java -jar quest-rewind.jar
+jar {
+    archiveFileName = 'quest-rewind.jar'
+    dependsOn ':core:jar'
+    from { zipTree(project(':core').jar.archiveFile) }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest { attributes 'Main-Class': 'dev.questrewind.desktop.Main' }
+}
