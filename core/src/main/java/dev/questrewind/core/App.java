@@ -77,7 +77,7 @@ public class App implements Closeable {
         return id;
     }
 
-    private Map<String, Object> search(final String raw) throws IOException {
+    Map<String, Object> search(final String raw) throws IOException {
         String q = raw == null ? "" : raw.trim();
         // A pasted store link or a bare id goes straight to that app.
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?:^|/)(\\d{10,25})(?:/|\\?|$)").matcher(q);
@@ -87,7 +87,10 @@ public class App implements Closeable {
         }
         if (q.length() < 2) throw new UserError("Type at least two characters.");
         final String text = q;
-        Future<Object> a = later(new Source() { public Object get() throws IOException { return meta.search(text); } });
+        // Meta only answers searches from people who are logged in.
+        boolean member = !settings.token().isEmpty();
+        if (!member && !settings.useOculusDb()) throw new UserError("Meta's search needs a login. Log in, turn on OculusDB in Settings, or paste the app's store link.");
+        Future<Object> a = member ? later(new Source() { public Object get() throws IOException { return meta.search(text); } }) : null;
         Future<Object> b = settings.useOculusDb() ? later(new Source() { public Object get() throws IOException { return oculusDb.search(text); } }) : null;
         Map<String, Object> problems = Json.map();
         Map<String, Map<String, Object>> all = new LinkedHashMap<>();

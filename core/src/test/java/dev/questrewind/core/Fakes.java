@@ -125,6 +125,7 @@ final class Fakes {
                 case "3828663700542720" -> send(x, 200, "{\"data\":{\"node\":{\"id\":\"1234567890\",\"release_channels\":{\"nodes\":[{\"id\":\"10\",\"channel_name\":\"LIVE\"}]}}}}");
                 case "3973666182694273" -> send(x, 200, "{\"data\":{\"node\":{\"id\":\"10\",\"binaries\":{\"edges\":[" + builds() + "]}}}}");
                 case "4734929166632773" -> send(x, 200, "{\"data\":{\"node\":{\"id\":\"" + Json.str(Json.parse(f.get("variables")), "binaryID") + "\",\"asset_files\":{\"nodes\":" + assets + "}}}}");
+                case "3928907833885295" -> { if (user) send(x, 200, "{\"data\":{\"viewer\":{\"nodes\":[{\"__typename\":\"Application\",\"id\":\"5555555555\",\"display_name\":\"Example Two\"}]}}}"); else send(x, 400, "{\"error\":{\"message\":\"Unauthorized logged out query.\"}}"); }
                 default -> send(x, 200, "{\"data\":{}}");
             }
         }

@@ -204,15 +204,18 @@ const views = {
           v.changelog && h('details', null, h('summary', null, 'What changed'), h('div', { className: 'changes' }, v.changelog))),
         !pc && (b ? btn('Install', () => installDialog(b.id), 'primary') : btn('Download', () => downloadDialog(app, v))));
     };
-    const hide = check('Only versions Meta still offers', false);
+    const hide = check('Only versions Meta still offers', app.versions.some(v => v.available));
     const text = h('input', { type: 'search', placeholder: 'Filter versions', 'aria-label': 'Filter versions' });
     const list = h('ul', { className: 'list' });
+    let limit = 100;
     const draw = () => {
       const q = text.value.toLowerCase();
       const rows = app.versions.filter(v => (!checkedNow(hide) || v.available) && (v.version + ' ' + v.versionCode + ' ' + (v.changelog || '')).toLowerCase().includes(q));
-      list.replaceChildren(...(rows.length ? rows.map(row) : [h('li', { className: 'muted' }, 'No versions match.')]));
+      // Big games have thousands of builds, so draw them in batches.
+      list.replaceChildren(...(rows.length ? rows.slice(0, limit).map(row) : [h('li', { className: 'muted' }, 'No versions match.')]));
+      if (rows.length > limit) list.append(h('li', null, h('span', { className: 'grow muted' }, 'Showing ' + limit + ' of ' + rows.length), btn('Show more', () => { limit += 200; draw(); })));
     };
-    hide.input.onchange = text.oninput = draw;
+    hide.input.onchange = text.oninput = () => { limit = 100; draw(); };
     draw();
     const track = check('Watch for new versions', !!app.tracked), keep = check('Download new versions automatically', !!app.archive);
     track.input.onchange = () => api('flag', { id, flag: 'tracked', on: checkedNow(track) }).catch(e => toast(e.message));

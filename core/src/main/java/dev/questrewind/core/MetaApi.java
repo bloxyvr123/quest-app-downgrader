@@ -70,7 +70,7 @@ public class MetaApi {
     }
 
     public List<Map<String, Object>> search(String q) throws IOException {
-        return apps(query("search", "3928907833885295", Json.map("query", q, "hmdType", settings.hmd(), "firstSearchResultItems", 50)));
+        return apps(asUser("search", "3928907833885295", Json.map("query", q, "hmdType", settings.hmd(), "firstSearchResultItems", 50)));
     }
 
     public Map<String, Object> details(String appId) throws IOException {

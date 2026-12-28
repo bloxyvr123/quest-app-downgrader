@@ -119,6 +119,16 @@ class CoreTest {
         assertThrows(UserError.class, () -> c.importFrom(Json.map("x", 1)));
     }
 
+    @Test void visitorsCanSearchWithoutAWarning() throws Exception {
+        assertEquals(2, Json.asList(app.search("example").get("results")).size());
+        settings.setToken("");
+        Map<String, Object> r = app.search("example");
+        assertEquals(1, Json.asList(r.get("results")).size());
+        assertTrue(Json.asMap(r.get("problems")).isEmpty());
+        settings.update(Json.map("useOculusDb", false));
+        assertThrows(UserError.class, () -> app.search("example"));
+    }
+
     @Test void archivesNewVersionsWhenAsked() throws Exception {
         app.refresh(APP);
         app.catalog.flag(APP, "archive", true);
