@@ -7,7 +7,7 @@ It does the jobs of [OculusDB](https://codeberg.org/Kaiya/OculusDB) (finding old
 ## What it does
 
 - **Finds versions.** Combines Meta's own lists with OculusDB, and keeps its own database so versions stay listed after a source drops them. It works when OculusDB is down.
-- **Downloads with your own login.** Uses the `oc_ac_at` login token that Meta's website uses today. QuestAppVersionSwitcher's manual login refuses anything that does not start with `FRL`.
+- **Downloads with your own login.** Uses the `oc_ac_at` login token that Meta's website uses today. QuestAppVersionSwitcher's manual login (as of its last GitHub version, May 2026) refuses anything that does not start with `FRL`.
 - **Reliable downloads.** Parallel, with pause and resume that survive dropped connections and restarts. Game data (OBB) comes along, and DLC you own if you want it. The result is checked before it enters your library.
 - **Safe switching.** Checks the stored files, backs up what is installed, and only then removes it. If the install fails, your previous version is put back.
 - **Pins.** Tells you when the headset has updated an app away from the version you chose, with one button to go back.
